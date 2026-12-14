@@ -1,0 +1,25 @@
+[package]
+name = "cli-sed"
+version = "0.1.0"
+edition = "2024"
+description = "Stream editor for line-by-line text filtering and substitution"
+license = "MIT"
+repository = "https://github.com/jmjlabs/cli-sed"
+
+[[bin]]
+name = "cli-sed"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+regex = "1.11"
+
+[dev-dependencies]
+assert_cmd = "2.0"
+predicates = "3.1"
+tempfile = "3.14"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
